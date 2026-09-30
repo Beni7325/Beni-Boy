@@ -93,12 +93,6 @@ Other games that use a supported mapper may work, but they haven't been tested.
 
 ## Test ROMs
 
-| Test                    | Result |
-| ----------------------- | ------ |
-| Blargg `cpu_instrs`     | Pass   |
-| Blargg `instr_timing`   | Pass   |
-| `dmg-acid2`             | Pass   |
-
 <table align="center">
   <tr>
     <td align="center"><img src="docs/images/cpu_instrs.png" alt="cpu_instrs" width="240"></td>
@@ -106,9 +100,9 @@ Other games that use a supported mapper may work, but they haven't been tested.
     <td align="center"><img src="docs/images/dmg-acid2.png" alt="dmg-acid2" width="240"></td>
   </tr>
   <tr>
-    <td align="center"><code>cpu_instrs</code></td>
-    <td align="center"><code>instr_timing</code></td>
-    <td align="center"><code>dmg-acid2</code></td>
+    <td align="center"><code>Blargg's cpu_instrs</code></td>
+    <td align="center"><code>Blargg's instr_timing</code></td>
+    <td align="center"><code>mattcurrie's dmg-acid2</code></td>
   </tr>
 </table>
 
