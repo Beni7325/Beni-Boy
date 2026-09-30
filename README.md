@@ -140,8 +140,6 @@ src/
 
 ## Resources
 
-Resources:
-
 - [Pan Docs](https://gbdev.io/pandocs/)
 - [gbdev opcode table](https://gbdev.io/gb-opcodes/optables/)
 - [EmuDev Discord](https://discord.gg/dkmJAes)
