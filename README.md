@@ -1,6 +1,6 @@
 # Beni Boy
 
-A Game Boy (DMG) emulator written in C with SDL2. I built it during the summer of 2020, between my second and third years of university. The goal was to understand how emulators work and how the Game Boy hardware operates, while also improving my C programming. That original code was never published at the time, but it's now available as it was in the `original-2020` branch.
+A Game Boy (DMG) emulator written in C with SDL2. I built it during the summer of 2020, between my second and third years of university. The goal was to understand how emulators work and how the Game Boy hardware operates, while also improving my C programming. That original code was never published at the time, but it's now available as it was in the [`original-2020`](https://github.com/Beni7325/Beni-Boy/tree/original-2020) branch.
 
 <p align="center">
   <img src="docs/images/screenshot.png" alt="Beni Boy running a game" width="480">
@@ -9,7 +9,7 @@ A Game Boy (DMG) emulator written in C with SDL2. I built it during the summer o
 > [!NOTE]
 > The code on `main` has since been cleaned up for publishing on GitHub: some code was reorganized, dead and debug code was removed, warnings were fixed and repeated code was collapsed into shared helpers (mainly in the instruction implementations, which went from ~3800 to ~1500 lines). A few clear bugs in memory access and cartridge banking were fixed, but otherwise the emulation logic was left as it was originally written. It hasn't been reworked or extended, so its accuracy limitations and the issues listed below are still there.
 >
-> The `old-main` and `old-dev` branches hold an unfinished rewrite I started in March 2021, with a cleaner structure and the goal of replacing the PPU's per pixel renderer with a pixel FIFO. It was abandoned early, when the third year of university started taking up most of my free time (the CPU and timer were ported and worked, but the PPU and the FIFO were barely started). Since the rewrite never got that far, the cleaned up version on `main` is based on the original 2020 code, but some of its ideas did end up in it, such as moving console setup and the CPU step into their own files, and collapsing repeated instruction code into shared helpers, which the cleanup took further.
+> The [`old-main`](https://github.com/Beni7325/Beni-Boy/tree/old-main) and [`old-dev`](https://github.com/Beni7325/Beni-Boy/tree/old-dev) branches hold an unfinished rewrite I started in March 2021, with a cleaner structure and the goal of replacing the PPU's per pixel renderer with a pixel FIFO. It was abandoned early, when the third year of university started taking up most of my free time (the CPU and timer were ported and worked, but the PPU and the FIFO were barely started). Since the rewrite never got that far, the cleaned up version on `main` is based on the original 2020 code, but some of its ideas did end up in it, such as moving console setup and the CPU step into their own files, and collapsing repeated instruction code into shared helpers, which the cleanup took further.
 
 ## Features
 
