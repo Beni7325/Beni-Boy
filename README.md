@@ -1,17 +1,15 @@
 # Beni Boy
 
-A Game Boy (DMG) emulator written in C with SDL2.
+A Game Boy (DMG) emulator written in C with SDL2. I built it during the summer of 2020, between my second and third years of university. The goal was to understand how emulators work and how the Game Boy hardware operates, while also improving my C programming. That original code was never published at the time, but it's now available as it was in the `original-2020` branch.
 
 <p align="center">
   <img src="docs/images/screenshot.png" alt="Beni Boy running a game" width="480">
 </p>
 
-I built this emulator during the summer of 2020, between my second and third
-years of university. The goal was to understand how emulators work and how the
-Game Boy hardware operates, while also improving my C programming. The code has
-since been cleaned up for publishing on GitHub, but it remains largely as it was
-originally written. It hasn't been reworked or extended since then, so the bugs
-and limitations it had at the time are still there.
+> [!NOTE]
+> The code on `main` has since been cleaned up for publishing on GitHub: some code was reorganized, dead and debug code was removed, warnings were fixed and repeated code was collapsed into shared helpers (mainly in the instruction implementations, which went from ~3800 to ~1500 lines). A few clear bugs in memory access and cartridge banking were fixed, but otherwise the emulation logic was left as it was originally written. It hasn't been reworked or extended, so its accuracy limitations and the issues listed below are still there.
+>
+> The `old-main` and `old-dev` branches hold an unfinished rewrite I started in March 2021, with a cleaner structure and the goal of replacing the PPU's per pixel renderer with a pixel FIFO. It was abandoned early, when the third year of university started taking up most of my free time (the CPU and timer were ported and worked, but the PPU and the FIFO were barely started). Since the rewrite never got that far, the cleaned up version on `main` is based on the original 2020 code, but some of its ideas did end up in it, such as moving console setup and the CPU step into their own files, and collapsing repeated instruction code into shared helpers, which the cleanup took further.
 
 ## Features
 
@@ -23,7 +21,7 @@ and limitations it had at the time are still there.
 
 **PPU**
 - Background, window and sprites, stepping through the OAM search / pixel transfer / H-Blank / V-Blank modes
-- For simplicity it uses a scanline renderer instead of emulating the real pixel FIFO, so mode 3 always takes the same time and mid-scanline tricks may not render correctly
+- For simplicity it draws pixel by pixel without emulating the real pixel FIFO, so mode 3 always takes the same time and mid-scanline tricks may not render correctly
 - 8x8 and 8x16 sprites, X/Y flipping, both object palettes, BG priority bit
 - 10 sprites per scanline limit, with sprites sorted by X for priority
 - STAT interrupts (LY=LYC, mode 0/1/2) and turning the LCD on and off
@@ -93,6 +91,8 @@ Other games that use a supported mapper may work, but they haven't been tested.
 
 ## Test ROMs
 
+These are test ROMs written by the Game Boy emulation community and widely used to check an emulator's accuracy. Blargg's `cpu_instrs` and `instr_timing` test the behaviour and cycle timing of every CPU instruction, and `dmg-acid2` tests the PPU by drawing a reference face that only comes out right if backgrounds, the window and sprites are all handled correctly. Beni Boy passes all three:
+
 <table align="center">
   <tr>
     <td align="center"><img src="docs/images/cpu_instrs.png" alt="cpu_instrs" width="240"></td>
@@ -112,7 +112,7 @@ Other games that use a supported mapper may work, but they haven't been tested.
 - Game Boy Color mode
 - MBC2, MBC5 and the other mappers. MBC1 is missing RAM banking and the mode select
 - The `STOP` instruction and the HALT bug
-- Boot ROM, it starts directly at `0x0100` with the post-boot register values (to avoid using propietary bootrom)
+- Boot ROM, it starts directly at `0x0100` with the post-boot register values (to avoid using the proprietary boot ROM)
 - Serial link beyond printing to the terminal
 - A real RTC. Days and the halt/carry flags are always 0
 
